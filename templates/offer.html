@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Специальное предложение{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>🎉 Отличное решение!</h1>
+    <p>Специальное предложение для тебя</p>
+</div>
+
+<div class="content">
+    <div class="timer" id="countdown">
+        ⏰ Загрузка таймера...
+    </div>
+    
+    <div class="offer-box">
+        <h2>💎 "Автоматизация под ключ"</h2>
+        <div class="price">{{ price }}</div>
+        
+        <div class="bonus">
+            <h3 style="color: white; margin-top: 0;">🎁 БОНУС при заказе сегодня:</h3>
+            <ul style="list-style: none; padding: 0; text-align: left;">
+                <li style="margin: 15px 0; font-size: 1.1em;">✅ Дополнительная консультация (стоимость 10000 руб)</li>
+                <li style="margin: 15px 0; font-size: 1.1em;">✅ Шаблоны документов для автоматизации</li>
+                <li style="margin: 15px 0; font-size: 1.1em;">✅ Доступ в закрытый чат с экспертами</li>
+            </ul>
+        </div>
+        
+        <p style="font-size: 1.3em; margin-top: 30px;">⏰ Специальная цена действует 24 часа!</p>
+    </div>
+    
+    <div class="card">
+        <h3>🛡 Гарантия результата:</h3>
+        <p>Если автоматизация не окупится за 3 месяца - вернём 100% стоимости!</p>
+    </div>
+    
+    <h2 class="text-center">Что дальше?</h2>
+    
+    <div class="card" style="background: #e8f5e9; border-left: 4px solid #4caf50;">
+        <h3>💳 Способы оплаты:</h3>
+        <p>✅ PayPal (Visa, Mastercard)</p>
+        <p>✅ Криптовалюты (Bitcoin, Ethereum, USDT)</p>
+        <p>✅ ЮMoney</p>
+        <p>✅ CloudPayments</p>
+    </div>
+    
+    <a href="{{ payment_link }}" target="_blank" class="btn btn-success btn-block pulse" onclick="trackEvent('payment_clicked')">
+        💳 Оплатить сейчас
+    </a>
+    
+    <a href="/voronka/consultation" class="btn btn-primary btn-block" onclick="trackEvent('consultation_clicked')">
+        📞 Записаться на консультацию
+    </a>
+    
+    <button onclick="showQuestionForm()" class="btn btn-secondary btn-block">
+        ❓ Задать вопрос
+    </button>
+    
+    <div id="questionFormContainer" class="hidden" style="margin-top: 30px;">
+        <div class="card">
+            <h3>❓ Задайте свой вопрос</h3>
+            <form id="questionForm">
+                <div class="form-group">
+                    <label for="name">Ваше имя:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Телефон:</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="question">Ваш вопрос:</label>
+                    <textarea id="question" name="question" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    Отправить вопрос
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="progress">
+        <div class="progress-bar" style="width: 85%"></div>
+    </div>
+    <p class="text-center" style="color: #999; font-size: 0.9em;">Этап 6 из 6</p>
+    
+    <div class="card" style="background: #e8f5e9; border-left: 4px solid #4caf50; margin-top: 40px;">
+        <h3>💬 Отзывы клиентов:</h3>
+        
+        <p style="font-style: italic; margin: 20px 0;">
+            "Окупилось за месяц! Теперь у меня на 25 часов больше свободного времени каждую неделю."<br>
+            <strong>- Иван, интернет-магазин</strong>
+        </p>
+        
+        <p style="font-style: italic; margin: 20px 0;">
+            "Наконец-то могу заниматься развитием, а не рутиной. Прибыль выросла на 50%!"<br>
+            <strong>- Мария, консалтинг</strong>
+        </p>
+        
+        <p style="font-style: italic; margin: 20px 0;">
+            "Профессиональный подход, всё сделали быстро и качественно. Рекомендую!"<br>
+            <strong>- Алексей, услуги</strong>
+        </p>
+    </div>
+</div>
+
+<script>
+function showQuestionForm() {
+    document.getElementById('questionFormContainer').classList.remove('hidden');
+    document.getElementById('questionFormContainer').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Запуск таймера
+startCountdown('countdown', 24);
+</script>
+{% endblock %}
+

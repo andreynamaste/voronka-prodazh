@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Видео #3: Ошибки при автоматизации{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>📹 Видео #3</h1>
+    <p>Ошибки при автоматизации</p>
+</div>
+
+<div class="content">
+    <h2>Ты уже на финишной прямой! 🔥</h2>
+    
+    <p>У тебя уже есть понимание автоматизации и план внедрения.</p>
+    <p><strong>Осталось узнать про подводные камни...</strong></p>
+    
+    <div class="video-container">
+        <iframe 
+            src="{{ video_url.replace('youtu.be/', 'youtube.com/embed/').replace('watch?v=', 'embed/') }}" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+    
+    <div class="card">
+        <h3>В этом видео:</h3>
+        <ul class="benefits">
+            <li>ТОП-7 ошибок, которые убивают автоматизацию</li>
+            <li>Как избежать потери денег и времени</li>
+            <li>Чек-лист готовности к автоматизации</li>
+        </ul>
+    </div>
+    
+    <div class="card" style="background: #fff3cd; border-left: 4px solid #ffc107;">
+        <p><strong>⚠️ Важно!</strong></p>
+        <p>Эти ошибки стоили нашим клиентам тысячи рублей и месяцы работы. Но ты можешь их избежать!</p>
+    </div>
+    
+    <div class="text-center mt-20">
+        <a href="{{ video_url }}" target="_blank" class="btn btn-secondary" onclick="trackEvent('video3_opened')">
+            📺 Открыть видео в YouTube
+        </a>
+    </div>
+    
+    <hr style="margin: 40px 0; border: none; border-top: 2px solid #e9ecef;">
+    
+    <p class="text-center">
+        <strong>После этого видео у тебя будет полная картина!</strong>
+    </p>
+    
+    <a href="/voronka/presentation" class="btn btn-primary btn-block" onclick="trackEvent('video3_completed')">
+        ✅ Посмотрел, что дальше?
+    </a>
+    
+    <div class="progress">
+        <div class="progress-bar" style="width: 51%"></div>
+    </div>
+    <p class="text-center" style="color: #999; font-size: 0.9em;">Этап 4 из 6</p>
+</div>
+{% endblock %}
+

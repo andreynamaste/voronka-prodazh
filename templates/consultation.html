@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Бесплатная консультация{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>📞 Бесплатная консультация</h1>
+    <p>Разберём твой бизнес и составим план</p>
+</div>
+
+<div class="content">
+    <h2>На консультации мы:</h2>
+    
+    <ul class="benefits">
+        <li>Разберём твой бизнес и процессы</li>
+        <li>Найдём точки роста</li>
+        <li>Составим персональный план автоматизации</li>
+        <li>Ответим на все твои вопросы</li>
+        <li>Покажем примеры решений для твоей ниши</li>
+    </ul>
+    
+    <div class="card">
+        <p><strong>⏱ Длительность:</strong> 30-40 минут</p>
+        <p><strong>💰 Стоимость:</strong> БЕСПЛАТНО</p>
+        <p><strong>📍 Формат:</strong> Online (Zoom/Skype/Telegram)</p>
+    </div>
+    
+    <div class="offer-box">
+        <h3>🎁 Бонус за запись сегодня:</h3>
+        <p style="font-size: 1.2em;">Получи чек-лист "20 процессов для автоматизации" (стоимость 5000 руб)</p>
+    </div>
+    
+    <a href="{{ consultation_link }}" target="_blank" class="btn btn-success btn-block pulse" onclick="trackEvent('calendar_opened')">
+        📅 Выбрать удобное время
+    </a>
+    
+    <hr style="margin: 40px 0; border: none; border-top: 2px solid #e9ecef;">
+    
+    <h3>Или заполни форму, и мы свяжемся с тобой:</h3>
+    
+    <form id="consultationForm">
+        <div class="form-group">
+            <label for="name">Ваше имя *</label>
+            <input type="text" id="name" name="name" required placeholder="Иван Иванов">
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required placeholder="ivan@example.com">
+        </div>
+        
+        <div class="form-group">
+            <label for="phone">Телефон *</label>
+            <input type="tel" id="phone" name="phone" required placeholder="+7 (999) 123-45-67">
+        </div>
+        
+        <div class="form-group">
+            <label for="business">Расскажите о своём бизнесе</label>
+            <textarea id="business" name="question" placeholder="Чем занимаетесь? Какие задачи хотите автоматизировать?"></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">
+            📞 Записаться на консультацию
+        </button>
+    </form>
+    
+    <hr style="margin: 40px 0; border: none; border-top: 2px solid #e9ecef;">
+    
+    <div class="text-center">
+        <p><strong>Или сразу оформи услугу со скидкой:</strong></p>
+        <a href="/voronka/offer" class="btn btn-secondary">
+            ⬅️ Назад к предложению
+        </a>
+    </div>
+    
+    <div class="card" style="margin-top: 40px;">
+        <h3>❓ Частые вопросы:</h3>
+        
+        <p><strong>Q: Это действительно бесплатно?</strong><br>
+        A: Да, консультация полностью бесплатная без каких-либо обязательств.</p>
+        
+        <p><strong>Q: Сколько длится консультация?</strong><br>
+        A: Обычно 30-40 минут, но можем продлить если нужно.</p>
+        
+        <p><strong>Q: Что нужно подготовить?</strong><br>
+        A: Просто подумай, какие процессы занимают больше всего времени.</p>
+        
+        <p><strong>Q: Будете навязывать услугу?</strong><br>
+        A: Нет, только если ты сам попросишь. Цель - помочь разобраться.</p>
+    </div>
+    
+    <div class="progress">
+        <div class="progress-bar" style="width: 100%"></div>
+    </div>
+    <p class="text-center" style="color: #999; font-size: 0.9em;">Воронка завершена!</p>
+</div>
+{% endblock %}
+

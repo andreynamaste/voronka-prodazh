@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Презентация услуги{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>🎯 Отлично!</h1>
+    <p>Теперь ты знаешь всё об автоматизации</p>
+</div>
+
+<div class="content">
+    <h2>Но есть проблема...</h2>
+    
+    <div class="card" style="background: #ffebee; border-left: 4px solid #ff4757;">
+        <h3>❌ Самостоятельное внедрение:</h3>
+        <ul style="list-style: none; padding: 0;">
+            <li style="margin: 10px 0;">❌ Занимает 3-6 месяцев</li>
+            <li style="margin: 10px 0;">❌ Легко допустить критические ошибки</li>
+            <li style="margin: 10px 0;">❌ Нужны технические знания</li>
+            <li style="margin: 10px 0;">❌ Одна ошибка = потеря денег и времени</li>
+        </ul>
+    </div>
+    
+    <h2 class="text-center mt-20">✅ Решение: Я сделаю это за тебя!</h2>
+    
+    <div class="offer-box">
+        <h2>🚀 "Автоматизация под ключ"</h2>
+        
+        <div style="text-align: left; margin: 30px 0;">
+            <h3 style="color: white;">📦 Что входит:</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin: 15px 0; font-size: 1.1em;">✓ Аудит текущих процессов</li>
+                <li style="margin: 15px 0; font-size: 1.1em;">✓ Разработка стратегии автоматизации</li>
+                <li style="margin: 15px 0; font-size: 1.1em;">✓ Настройка всех систем и интеграций</li>
+                <li style="margin: 15px 0; font-size: 1.1em;">✓ Обучение команды</li>
+                <li style="margin: 15px 0; font-size: 1.1em;">✓ Поддержка 3 месяца</li>
+            </ul>
+        </div>
+        
+        <div class="bonus">
+            <h3 style="color: white; margin-top: 0;">💰 Результат:</h3>
+            <p style="font-size: 1.2em;">✅ Экономия 20+ часов в неделю</p>
+            <p style="font-size: 1.2em;">✅ Снижение ошибок на 90%</p>
+            <p style="font-size: 1.2em;">✅ Рост прибыли на 30-50%</p>
+        </div>
+    </div>
+    
+    <div class="video-container">
+        <iframe 
+            src="{{ video_url.replace('youtu.be/', 'youtube.com/embed/').replace('watch?v=', 'embed/') }}" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+    
+    <p class="text-center"><strong>Смотри презентацию с реальными кейсами!</strong></p>
+    
+    <div class="text-center mt-20">
+        <a href="{{ video_url }}" target="_blank" class="btn btn-secondary" onclick="trackEvent('presentation_opened')">
+            📊 Открыть презентацию
+        </a>
+    </div>
+    
+    <hr style="margin: 40px 0; border: none; border-top: 2px solid #e9ecef;">
+    
+    <div class="card">
+        <h3>📊 Реальные кейсы:</h3>
+        <p><strong>Интернет-магазин одежды:</strong><br>
+        Было: 30 часов в неделю на обработку заказов<br>
+        Стало: 4 часа в неделю, рост продаж на 60%</p>
+        
+        <p style="margin-top: 20px;"><strong>Консалтинговая компания:</strong><br>
+        Было: Ошибки в документах, недовольные клиенты<br>
+        Стало: 0 ошибок, +25 новых клиентов в месяц</p>
+    </div>
+    
+    <a href="/voronka/offer" class="btn btn-primary btn-block pulse" onclick="trackEvent('presentation_completed')">
+        💎 Хочу автоматизацию!
+    </a>
+    
+    <div class="progress">
+        <div class="progress-bar" style="width: 68%"></div>
+    </div>
+    <p class="text-center" style="color: #999; font-size: 0.9em;">Этап 5 из 6</p>
+</div>
+{% endblock %}
+

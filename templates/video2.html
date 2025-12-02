@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Видео #2: Пошаговый план{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>📹 Видео #2</h1>
+    <p>Пошаговый план автоматизации</p>
+</div>
+
+<div class="content">
+    <h2>Отлично! Идём дальше 💪</h2>
+    
+    <p>Теперь ты понимаешь, что такое автоматизация и почему она так важна.</p>
+    <p><strong>Но как её внедрить?</strong></p>
+    
+    <div class="video-container">
+        <iframe 
+            src="{{ video_url.replace('youtu.be/', 'youtube.com/embed/').replace('watch?v=', 'embed/') }}" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+    
+    <div class="card">
+        <h3>В этом видео:</h3>
+        <ul class="benefits">
+            <li>5 шагов к полной автоматизации бизнеса</li>
+            <li>Какие инструменты использовать (бесплатные и платные)</li>
+            <li>Как не потратить деньги впустую</li>
+        </ul>
+    </div>
+    
+    <p><strong>Это видео изменит твой взгляд на бизнес-процессы!</strong></p>
+    
+    <div class="text-center mt-20">
+        <a href="{{ video_url }}" target="_blank" class="btn btn-secondary" onclick="trackEvent('video2_opened')">
+            📺 Открыть видео в YouTube
+        </a>
+    </div>
+    
+    <hr style="margin: 40px 0; border: none; border-top: 2px solid #e9ecef;">
+    
+    <p class="text-center">
+        <strong>Готов к следующему видео?</strong>
+    </p>
+    
+    <a href="/voronka/video3" class="btn btn-primary btn-block" onclick="trackEvent('video2_completed')">
+        ✅ Посмотрел, дальше!
+    </a>
+    
+    <div class="progress">
+        <div class="progress-bar" style="width: 34%"></div>
+    </div>
+    <p class="text-center" style="color: #999; font-size: 0.9em;">Этап 3 из 6</p>
+</div>
+{% endblock %}
+

@@ -1,0 +1,31 @@
+# Пример systemd service для автозапуска бота
+# Сохраните как: /etc/systemd/system/telegram-bot.service
+
+[Unit]
+Description=Telegram Sales Funnel Bot
+After=network.target
+
+[Service]
+Type=simple
+User=your_username
+Group=your_username
+WorkingDirectory=/path/to/public
+ExecStart=/usr/bin/python3 /path/to/public/bot.py
+Restart=always
+RestartSec=10
+
+# Логирование
+StandardOutput=append:/var/log/telegram-bot.log
+StandardError=append:/var/log/telegram-bot-error.log
+
+[Install]
+WantedBy=multi-user.target
+
+# Команды для управления:
+# sudo systemctl enable telegram-bot    # Автозапуск при загрузке
+# sudo systemctl start telegram-bot     # Запустить
+# sudo systemctl stop telegram-bot      # Остановить
+# sudo systemctl restart telegram-bot   # Перезапустить
+# sudo systemctl status telegram-bot    # Статус
+# journalctl -u telegram-bot -f         # Просмотр логов
+
